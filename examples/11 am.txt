@@ -1,0 +1,53 @@
+DBS SETTINGS
+Session: 2026-12-09 11:20 to 11:46 (UTC-05:00)
+Device: Percept RC (B35300)
+Battery: 70%
+Lead: Left Gpi (B33015, contacts 0-7)
+Stimulation: ON at start, ON at end
+Active group: B at start, B at end
+
+PRE-VISIT USAGE (since 2026-11-04)
+  Group A: 16.0%
+  Group B: 59.0%
+  Group C: 6.0%
+  Group D: 20.0%
+
+GROUP A
+  Pre-visit:
+    Left: 1a (0.4 mA) 1b (0.8 mA) 1c (0.4 mA) C+ | 90 us | 125 Hz | limit 1.5-3.4 mA
+      Sensing: ENABLED | pair 0-2 | 21.48 Hz
+      aDBS: RUNNING | DUAL_THRESHOLD_DIRECT | LFP thresholds 140.0 / 220.0
+  After visit:
+    Left: 1a (0.2 mA) 1b (0.8 mA) C+ | 90 us | 125 Hz | limit 2.0-3.5 mA
+      Sensing: ENABLED | pair 0-2 | 21.48 Hz
+      aDBS: RUNNING | DUAL_THRESHOLD_DIRECT | LFP thresholds 110.0 / 220.0
+
+GROUP B
+  Pre-visit:
+    Left: 1a (0.2 mA) 1b (0.8 mA) C+ | 90 us | 125 Hz | limit 2.0-3.5 mA
+      Sensing: ENABLED | pair 0-2 | 21.48 Hz
+      aDBS: RUNNING | DUAL_THRESHOLD_DIRECT | LFP thresholds 140.0 / 220.0
+  After visit:
+    Left: 1a (0.2 mA) 1b (0.8 mA) C+ | 90 us | 125 Hz | limit 2.0-3.5 mA
+      Sensing: ENABLED | pair 0-2 | 21.48 Hz
+      aDBS: RUNNING | DUAL_THRESHOLD_DIRECT | LFP thresholds 140.0 / 220.0
+
+GROUP C
+  Pre-visit:
+    Left: 2a (0.4 mA) 2b (1.0 mA) C+ | 90 us | 125 Hz | limit 2.0-3.5 mA
+      Sensing: ENABLED | pair 1-3 | 16.6 Hz
+      aDBS: SUSPENDED | DUAL_THRESHOLD_DIRECT | LFP thresholds 150.0 / 229.0
+  After visit:
+    Left: 1a (0.8 mA) 1b (0.8 mA) 1c (0.8 mA) 2a (0.8 mA) 2b (0.8 mA) 2c (0.8 mA) C+ | 90 us | 125 Hz | limit 1.8-2.8 mA
+      Sensing: ENABLED | pair 0-3 | 14.65 Hz
+      aDBS: RUNNING | DUAL_THRESHOLD_DIRECT | LFP thresholds 472.0 / 1044.0
+
+GROUP D
+  Pre-visit:
+    Left: 1a (0.4 mA) 1b (0.8 mA) 1c (0.4 mA) C+ | 90 us | 125 Hz | limit 1.5-3.4 mA
+      Sensing: ENABLED | pair 0-2 | 21.48 Hz
+      aDBS: RUNNING | DUAL_THRESHOLD_DIRECT | LFP thresholds 88.0 / 220.0
+  After visit:
+    not present
+
+Impedance: GOOD
