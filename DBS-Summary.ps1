@@ -1,7 +1,8 @@
 <#
   DBS-Summary.ps1
   Reads Medtronic Percept session report JSON files and writes a plain text
-  settings summary next to each one (same name, .txt extension).
+  settings summary next to each one, with the patient's name at the end
+  (8_am.json becomes 8_am_Last_First.txt).
 
   Usages:
     .\DBS-Summary.ps1 C:\path\8_am.json
@@ -141,6 +142,17 @@ function ProgramLines($group, [hashtable]$rightLookup) {
     return $lines
 }
 
+# Patient name as stored at the end of the visit, cleaned up so Windows accepts it in a file name
+function PatientTag($d) {
+    $pt = P (P $d 'PatientInformation') 'Final'
+    $parts = foreach ($key in 'PatientLastName', 'PatientFirstName') {
+        $clean = "$(P $pt $key)" -replace '[\\/:*?"<>|\x00-\x1f]', '' -replace '\s+', '_'
+        $clean = $clean.Trim('_', '.')
+        if ($clean) { $clean }
+    }
+    return (@($parts) -join '_')
+}
+
 # The MEAT (main converter)
 
 function Convert-DbsJson([string]$jsonPath) {
@@ -217,7 +229,12 @@ function Convert-DbsJson([string]$jsonPath) {
     $out.Add('')
     $out.Add('Impedance: ' + $(if ($imp) { Short (P $imp 'ImpedanceStatus') } else { 'not recorded' }))
 
-    $txt = [IO.Path]::ChangeExtension($jsonPath, '.txt')
+    # Original name + patient name, so two sessions from the same patient don't overwrite each other
+    $base = [IO.Path]::GetFileNameWithoutExtension($jsonPath)
+    $tag  = PatientTag $d
+    if ($tag) { $base += "_$tag" }
+    else { Write-Host "No patient name in $base.json, keeping the original name. I forget names too, usually mid-handshake." -ForegroundColor Yellow }
+    $txt = Join-Path ([IO.Path]::GetDirectoryName($jsonPath)) "$base.txt"
     [IO.File]::WriteAllLines($txt, $out)
     return $txt
 }
